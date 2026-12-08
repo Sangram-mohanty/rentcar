@@ -1,0 +1,44 @@
+<header class="topbar">
+  <a class="brand" [routerLink]="auth.homeFor(auth.role())">🚗 RentCar</a>
+  <nav>
+    @switch (auth.role()) {
+      @case ('admin') {
+        <a routerLink="/admin" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Dashboard</a>
+        <a routerLink="/admin/bookings" routerLinkActive="active">Bookings</a>
+        <a routerLink="/admin/users" routerLinkActive="active">Users &amp; PAN</a>
+        <a routerLink="/admin/cars" routerLinkActive="active">Cars</a>
+        <a routerLink="/admin/drivers" routerLinkActive="active">Drivers</a>
+      }
+      @case ('owner') {
+        <a routerLink="/owner/cars" routerLinkActive="active">My cars</a>
+        <a routerLink="/owner/bookings" routerLinkActive="active">Bookings &amp; earnings</a>
+      }
+      @case ('customer') {
+        <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Find a car</a>
+        <a routerLink="/my-bookings" routerLinkActive="active">My bookings</a>
+      }
+      @default {
+        <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Find a car</a>
+      }
+    }
+  </nav>
+  <div class="account">
+    @if (auth.user(); as user) {
+      <span class="who">{{ user.name }} <small>({{ user.role }})</small></span>
+      <button class="btn btn-ghost" (click)="auth.logout()">Sign out</button>
+    } @else {
+      <a class="btn btn-ghost" routerLink="/login">Sign in</a>
+      <a class="btn" routerLink="/register">Register</a>
+    }
+  </div>
+</header>
+
+<main class="container">
+  <router-outlet />
+</main>
+
+<div class="toasts">
+  @for (t of toast.toasts(); track t.id) {
+    <div class="toast" [class.toast-error]="t.kind === 'error'" (click)="toast.dismiss(t.id)">{{ t.text }}</div>
+  }
+</div>

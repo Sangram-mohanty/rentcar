@@ -1,0 +1,41 @@
+/** Message patterns used between the API gateway and the microservices. */
+export const PATTERNS = {
+  AUTH: {
+    REGISTER: 'auth.register',
+    LOGIN: 'auth.login',
+    GET_USER: 'auth.getUser',
+    GET_USERS_BY_IDS: 'auth.getUsersByIds',
+    LIST_USERS: 'auth.listUsers',
+    SET_PAN_STATUS: 'auth.setPanStatus',
+    SET_ACTIVE: 'auth.setActive',
+  },
+  CAR: {
+    CREATE: 'car.create',
+    UPDATE: 'car.update',
+    GET: 'car.get',
+    GET_BY_IDS: 'car.getByIds',
+    LIST_BY_OWNER: 'car.listByOwner',
+    LIST_BOOKABLE: 'car.listBookable',
+    LIST_ALL: 'car.listAll',
+    SET_STATUS: 'car.setStatus',
+  },
+  DRIVER: {
+    CREATE: 'driver.create',
+    UPDATE: 'driver.update',
+    REMOVE: 'driver.remove',
+    GET: 'driver.get',
+    GET_BY_IDS: 'driver.getByIds',
+    LIST: 'driver.list',
+  },
+  BOOKING: {
+    ESTIMATE: 'booking.estimate',
+    CREATE: 'booking.create',
+    GET: 'booking.get',
+    LIST: 'booking.list',
+    BUSY_CAR_IDS: 'booking.busyCarIds',
+    ASSIGN_DRIVER: 'booking.assignDriver',
+    START: 'booking.start',
+    COMPLETE: 'booking.complete',
+    CANCEL: 'booking.cancel',
+  },
+} as const;
